@@ -26,7 +26,6 @@ bool deviceConnected = false;
 
 #include "ECG_PPG.h"
 #include "UI.h"
-#include "gh.h"
 
 class Callbacks : public BLEServerCallbacks
 {
