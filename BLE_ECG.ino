@@ -101,9 +101,9 @@ void setup()
 
   sense.setup(
       60,  // LED brightness
-      4,   // sample average
+      MAX_SAMPLE_AVERAGE,
       2,   // LED mode: Red + IR
-      200, // sample rate
+      MAX_SAMPLE_RATE_HZ,
       411, // pulse width
       4096 // ADC range
   );
@@ -122,7 +122,5 @@ void setup()
 
 void loop()
 {
-  readPpg();
-  readEcg();
-  sendPacket();
+  //NOTHING YET
 }
