@@ -115,7 +115,7 @@ void setup()
       FALLING);
 
   tft.initR(INITR_BLACKTAB);
-  tft.setRotation(3); // Landscape 320x240
+  tft.setRotation(3); 
   setupBLE();
 }
 
