@@ -11,7 +11,7 @@ void drawHeartIcon(int x, int y, uint16_t color) {
   tft.fillTriangle( x, y + 4, x + 12, y + 4, x + 6, y + 12, color);
 }
 
-void drawSpO2Icon(int x, int y, uint16_t color) {
+void drawSpO2Icon(int x, int y, uint16_t color) {// text for now
   tft.drawCircle(x + 7, y + 7, 7, color);
   tft.setTextSize(1);
   tft.setTextColor(color, BG_COLOR);
