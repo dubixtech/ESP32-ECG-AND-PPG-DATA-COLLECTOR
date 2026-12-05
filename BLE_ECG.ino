@@ -125,7 +125,5 @@ void setup()
 
 void loop()
 {
-  readPpg();
-  readEcg();
-  sendPacket();
+ //still empty
 }
