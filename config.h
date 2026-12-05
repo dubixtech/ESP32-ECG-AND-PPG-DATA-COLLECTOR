@@ -44,22 +44,18 @@
 #define PIXEL_INTERVAL_US   40000UL
 #define GROUP_SIZE 5
 int32_t ecgBuffer[ECG_BUFFER_SIZE];
-uint8_t traceLayer[GRAPH_HEIGHT][GRAPH_WIDTH];
 uint16_t frameBuffer[GRAPH_HEIGHT][GRAPH_WIDTH];
 uint32_t redCalc[SPO2_WINDOW];
 uint32_t irCalc[SPO2_WINDOW];
-uint16_t ecgWriteIndex = 0;
-uint16_t samplesStored = 0;
-uint16_t displayReadIndex = 0;
+volatile uint32_t ecgWriteCount = 0;
+uint32_t displayReadCount = 0;
+uint8_t traceY[GRAPH_WIDTH];
+uint16_t traceHead = 0;
+uint16_t traceCount = 0;
+uint32_t lastDisplayRefresh = 0;
+bool displayDirty = false;
 uint32_t lastSampleTime = 0;
 uint32_t sampleNumber = 0;
-uint32_t lastDisplayRefresh = 0;
-int32_t sampleSum = 0;
-int32_t groupMinimum = INT32_MAX;
-int32_t groupMaximum = INT32_MIN;
-uint8_t groupCount = 0;
-int16_t previousY = GRAPH_HEIGHT / 2;
-bool firstPoint = true;
 uint16_t calcIndex = 0;
 uint8_t irWriteIndex = 0;
 uint8_t irCount = 0;
