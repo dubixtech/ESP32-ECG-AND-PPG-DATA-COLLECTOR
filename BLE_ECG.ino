@@ -97,7 +97,6 @@ void setup()
       delay(100);
     }
   }
-
   sense.setup(
       60,  // LED brightness
       MAX_SAMPLE_AVERAGE,
@@ -108,18 +107,25 @@ void setup()
   );
   sense.enableFIFORollover();
 
-  ads.begin();
-  attachInterrupt(
+    ADS1292R_Config cfg;
+    cfg.dataRate = ADS1292R_DataRate::SPS_125;
+ if (!ads.begin(cfg)) {
+        Serial.println("ADS1292R initialization failed");
+        while (1);
+    } 
+      attachInterrupt(
       digitalPinToInterrupt(ADS_DRDY),
       adsDRDY_ISR,
       FALLING);
 
   tft.initR(INITR_BLACKTAB);
-  tft.setRotation(3); 
+  tft.setRotation(3);
   setupBLE();
 }
 
 void loop()
 {
-  //NOTHING YET
+  readPpg();
+  readEcg();
+  sendPacket();
 }
