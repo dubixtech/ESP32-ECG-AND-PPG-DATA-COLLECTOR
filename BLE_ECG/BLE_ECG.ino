@@ -118,7 +118,7 @@ void setup()
   SPI_ADS.begin(ADS_SCK, ADS_MISO, ADS_MOSI, ADS_CS);
   SPI_DISPLAY.begin(TFT_SCK, -1, TFT_MOSI, TFT_CS);
   pinMode(TFT_BL, OUTPUT);
-  digtalWrite(TFT_BL, HIGH);
+  digitalWrite(TFT_BL, HIGH);
   Wire.begin(I2C_SDA, I2C_SCL);
   Wire.setClock(400000);
   if (!sense.begin(Wire, I2C_SPEED_FAST))
