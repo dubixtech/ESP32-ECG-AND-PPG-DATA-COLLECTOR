@@ -22,14 +22,10 @@
 #define SPO2_WINDOW 800
 #define IR_HISTORY_SIZE 64
 #define PPG_SAMPLE_AVERAGE 4UL
-#define ECG_RATE_HZ          125
 #define PPG_RATE_HZ          200
-#define ECG_PERIOD_US       ((1000000UL * MAX_SAMPLE_AVERAGE) / ECG_RATE_HZ)
 #define PPG_PERIOD_US        (1000000UL / PPG_RATE_HZ)
 #define ECG_PENDING_SIZE     64
-
 #define SCREEN_WIDTH  160
-#define SCREEN_HEIGHT 128
 #define HEADER_HEIGHT 30
 #define GRAPH_X       0
 #define GRAPH_Y       32
@@ -38,8 +34,6 @@
 #define ECG_COLOR     ST77XX_GREEN
 #define BG_COLOR      ST77XX_BLACK
 #define RESP_COLOR    ST77XX_CYAN
-#define GRID_MINOR    0x2104
-#define GRID_MAJOR    0x4208
 #define ECG_MIN      -500
 #define ECG_MAX      1200
 #define RESP_MIN -500
@@ -50,13 +44,9 @@
 #define ECG_SAMPLE_RATE  125
 #define RESP_DISPLAY_RATE 20
 #define ECG_DISPLAY_RATE 40
-
 #define ECG_HISTORY_SECONDS   30
 #define ECG_BUFFER_SIZE       (ECG_SAMPLE_RATE * ECG_HISTORY_SECONDS)
-#define SAMPLE_INTERVAL_US    8000UL
 #define DISPLAY_REFRESH_MS 20
-#define PIXEL_INTERVAL_US   40000UL
-#define GROUP_SIZE 5
 int32_t ecgBuffer[ECG_BUFFER_SIZE];
 int32_t respBuffer[ECG_BUFFER_SIZE];
 uint16_t frameBuffer[GRAPH_HEIGHT][GRAPH_WIDTH];
@@ -80,7 +70,6 @@ uint32_t ecgColumnSumY = 0;
 uint32_t respDisplayAccumulator = 0;
 uint32_t lastDisplayRefresh = 0;
 bool displayDirty = false;
-uint32_t lastSampleTime = 0;
 uint32_t sampleNumber = 0;
 uint8_t outputIndex = 0;
 uint16_t calcIndex = 0;
